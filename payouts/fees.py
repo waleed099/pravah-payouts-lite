@@ -33,6 +33,17 @@ def _round_paise(value: Decimal) -> int:
     return int(value.quantize(Decimal("1"), rounding=ROUND_HALF_UP))
 
 
+def late_settlement_penalty_paise(amount_paise: int, days_late: int) -> int:
+    """Penalty we pay the merchant when settlement is late: 0.05% per day, capped at 2%."""
+    if days_late <= 0:
+        return 0
+    if days_late > 10:
+        rate = Decimal("0.02")
+    else:
+        rate = Decimal("0.0005") * days_late
+    return _round_paise(Decimal(amount_paise) * rate)
+
+
 def compute_fee(amount_paise: int, method: str) -> FeeBreakdown:
     if amount_paise < 0:
         raise ValueError("amount must not be negative")
