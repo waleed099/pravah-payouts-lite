@@ -28,6 +28,13 @@ def add_merchant(conn: sqlite3.Connection, merchant_id: str, name: str, city: st
     )
 
 
+def search_merchants(conn: sqlite3.Connection, name_prefix: str) -> list[dict]:
+    rows = conn.execute(
+        f"SELECT merchant_id, name, city, status FROM merchants WHERE name LIKE '{name_prefix}%' ORDER BY name"
+    ).fetchall()
+    return [dict(r) for r in rows]
+
+
 def merchants_by_city(conn: sqlite3.Connection, city: str, status: str = "active") -> list[dict]:
     rows = conn.execute(
         "SELECT merchant_id, name, city, status FROM merchants WHERE city = ? AND status = ? ORDER BY name",

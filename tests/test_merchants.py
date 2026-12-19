@@ -16,5 +16,9 @@ def test_by_city_sorted_and_filtered():
     assert names == ["Annapurna Kirana", "Cloud Tiffin"]
 
 
+def test_search_by_prefix():
+    assert [m["merchant_id"] for m in merchants.search_merchants(_db(), "Cloud")] == ["M2"]
+
+
 def test_status_filter():
     assert [m["merchant_id"] for m in merchants.merchants_by_city(_db(), "Pune", "suspended")] == ["M4"]
