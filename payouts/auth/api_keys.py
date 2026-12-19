@@ -10,5 +10,10 @@ def hash_key(raw_key: str) -> str:
 
 
 def verify_api_key(presented: str, stored_hash: str) -> bool:
-    """Constant-time comparison of a presented key against its stored hash."""
+    """Constant-time comparison of a presented key against its stored hash.
+
+    Empty or whitespace-only keys are rejected before hashing.
+    """
+    if not presented or not presented.strip():
+        return False
     return hmac.compare_digest(hash_key(presented), stored_hash)
